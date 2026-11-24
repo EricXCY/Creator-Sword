@@ -13,6 +13,9 @@ public class CSServer extends ConfigBase {
     public final FlywheelMaceCfg flywheelMace =
             nested(0, FlywheelMaceCfg::new, "Flywheel Mace charge and dash settings.");
 
+    public final SwordPedestalCfg swordPedestal =
+            nested(0, SwordPedestalCfg::new, "Stress capacity shared by regular and brass sword pedestals.");
+
     @Override
     public @NotNull String getName() {
         return "server";

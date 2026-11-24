@@ -42,7 +42,7 @@ public class SwordPedestalBlockEntity extends GeneratingKineticBlockEntity {
         }
         @Override public boolean isItemValid(int slot, ItemStack stack) {
             checkSlot(slot);
-            return !stack.isEmpty() && capacityFor(stack) > 0;
+            return SwordPedestalTags.accepts(stack);
         }
         @Override public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
             checkSlot(slot);
@@ -99,7 +99,7 @@ public class SwordPedestalBlockEntity extends GeneratingKineticBlockEntity {
     }
     public boolean insert(Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
-        if (!heldItem.isEmpty() || capacityFor(stack) == 0) return false;
+        if (!heldItem.isEmpty() || !SwordPedestalTags.accepts(stack)) return false;
         if (level == null) return false;
         if (level.isClientSide) return true;
         if (!insertItem(stack)) return false;
@@ -107,7 +107,7 @@ public class SwordPedestalBlockEntity extends GeneratingKineticBlockEntity {
         return true;
     }
     private boolean insertItem(ItemStack stack) {
-        if (level == null || level.isClientSide || hasHeldItem() || stack.isEmpty() || capacityFor(stack) <= 0)
+        if (level == null || level.isClientSide || hasHeldItem() || !SwordPedestalTags.accepts(stack))
             return false;
         syncDirectionWithNetwork();
         if (targetSpeed != null && getTheoreticalSpeed() != 0)
