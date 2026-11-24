@@ -147,7 +147,7 @@ public final class FlywheelMaceDash {
     private static void smash(ServerPlayer player, LivingEntity target, float energy) {
         float actualFallDistance = player.fallDistance;
         try {
-            player.fallDistance = 1.5f + 4.5f * energy;
+            player.fallDistance = 3.0f + 9.0f * energy;
             ((LivingEntityAttackStrengthAccessor) player).creatorsword$setAttackStrengthTicker(Integer.MAX_VALUE / 2);
             player.attack(target);
         } finally {

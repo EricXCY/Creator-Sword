@@ -66,7 +66,7 @@ public class FlywheelMaceItem extends MaceItem {
                         .add(Attributes.ATTACK_DAMAGE,
                                 new AttributeModifier(
                                         BASE_ATTACK_DAMAGE_ID,
-                                        9.0,
+                                        13.0,
                                         AttributeModifier.Operation.ADD_VALUE),
                                 EquipmentSlotGroup.MAINHAND)
                         .add(Attributes.ATTACK_SPEED,
@@ -170,7 +170,6 @@ public class FlywheelMaceItem extends MaceItem {
         }
         float energy = stack.getOrDefault(CSDataComponents.FLYWHEEL_ENERGY.get(), 0f);
         if (energy > 0) {
-            // Store accumulated extra rotation so charge changes never jump the flywheel's angle.
             float angle = stack.getOrDefault(CSDataComponents.FLYWHEEL_ROTATION.get(), 0f);
             stack.set(CSDataComponents.FLYWHEEL_ROTATION.get(), (angle + 24f * energy) % 360f);
         }
