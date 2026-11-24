@@ -87,7 +87,7 @@ public final class FlywheelMaceDash {
         if (dash == null) return;
         Vec3 current = player.position();
         if (player.getMainHandItem() != dash.stack || player.level().dimension() != dash.dimension) {
-            stop(player, dash);
+            stop(player);
             return;
         }
 
@@ -96,7 +96,7 @@ public final class FlywheelMaceDash {
         dash.remaining--;
         dash.energy = dash.initialEnergy * dash.remaining / dash.duration;
         if (dash.remaining <= 0 || dash.stack.isEmpty()) {
-            stop(player, dash);
+            stop(player);
             return;
         }
         player.serverLevel().sendParticles(ParticleTypes.CLOUD,
@@ -165,7 +165,7 @@ public final class FlywheelMaceDash {
         player.connection.send(new ClientboundSetEntityMotionPacket(player));
     }
 
-    private static void stop(ServerPlayer player, Dash dash) {
+    private static void stop(ServerPlayer player) {
         DASHES.remove(player);
     }
 
@@ -173,7 +173,7 @@ public final class FlywheelMaceDash {
     public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             Dash dash = DASHES.get(player);
-            if (dash != null) stop(player, dash);
+            if (dash != null) stop(player);
         }
     }
 
