@@ -35,14 +35,14 @@
   "item.creatorsword.cny_creator_sword.tooltip.condition3": "When right-clicking materials",
   "item.creatorsword.cny_creator_sword.tooltip.behaviour3": "Bulk _smokes_ targeted dropped items or materials on processing surfaces, consuming _1 durability_.",
 
-  "item.creatorsword.trial_creator_sword": "Challenger",
+  "item.creatorsword.trial_creator_sword": "Trialer",
   "item.creatorsword.trial_creator_sword.tooltip.summary": "A trial sword with wrench functionality.",
   "item.creatorsword.trial_creator_sword.tooltip.condition1": "When attacking",
   "item.creatorsword.trial_creator_sword.tooltip.behaviour1": "_Adds air_ to the backtank.",
   "item.creatorsword.trial_creator_sword.tooltip.condition2": "When dismantling components",
   "item.creatorsword.trial_creator_sword.tooltip.behaviour2": "Can dismantle _additional redstone components_.",
   "item.creatorsword.trial_creator_sword.tooltip.condition3": "When right-clicking materials",
-  "item.creatorsword.trial_creator_sword.tooltip.behaviour3": "Bulk _sandpaper-polishes_ targeted dropped items or materials on processing surfaces, consuming _1 durability_.",
+  "item.creatorsword.trial_creator_sword.tooltip.behaviour3": "Bulk _polishes_ targeted dropped items or materials on processing surfaces, consuming _1 durability_.",
 
   "item.creatorsword.tidecrest_creator_sword": "Tidecrest",
   "item.creatorsword.tidecrest_creator_sword.tooltip.summary": "A lost sword with wrench functionality.",
