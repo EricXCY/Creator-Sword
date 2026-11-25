@@ -1,4 +1,8 @@
-package com.erix.creatorsword.block.sword_pedestal;
+package com.erix.creatorsword.ponder.scenes;
+
+import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlocks;
+import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlock;
+import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlockEntity;
 
 import com.erix.creatorsword.item.creator_sword.CreatorSwordItems;
 import com.simibubi.create.AllItems;
@@ -6,33 +10,20 @@ import com.simibubi.create.content.kinetics.gauge.StressGaugeBlockEntity;
 import net.minecraft.core.BlockPos;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import net.createmod.catnip.math.Pointing;
-import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
-import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import org.jetbrains.annotations.NotNull;
 
-@EventBusSubscriber(modid = "creatorsword", value = Dist.CLIENT)
-public class SwordPedestalPonder implements PonderPlugin {
-    @SubscribeEvent
-    public static void setup(FMLClientSetupEvent event) {
-        PonderIndex.addPlugin(new SwordPedestalPonder());
-    }
+public final class SwordPedestalScenes {
+    private SwordPedestalScenes() {}
 
-    @Override public @NotNull String getModId() { return "creatorsword"; }
-
-    @Override public void registerScenes(@NotNull PonderSceneRegistrationHelper<ResourceLocation> helper) {
+    public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         for (var pedestal : new ResourceLocation[]{SwordPedestalBlocks.SWORD_PEDESTAL.getId(),
                 SwordPedestalBlocks.BRASS_SWORD_PEDESTAL.getId()}) {
-            helper.addStoryBoard(pedestal, "sword_pedestal/power", SwordPedestalPonder::power);
+            helper.addStoryBoard(pedestal, "sword_pedestal/power", SwordPedestalScenes::power);
         }
     }
 

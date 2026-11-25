@@ -1,6 +1,7 @@
 package com.erix.creatorsword.ui;
 
 import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlocks;
+import com.erix.creatorsword.block.heavy_core_press.HeavyCorePressBlocks;
 import com.erix.creatorsword.item.CSItems;
 import com.erix.creatorsword.item.capture_box.CaptureBoxItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldItems;
@@ -39,6 +40,7 @@ public class ModTabs {
 
                         Output.accept(SwordPedestalBlocks.SWORD_PEDESTAL.get());
                         Output.accept(SwordPedestalBlocks.BRASS_SWORD_PEDESTAL.get());
+                        Output.accept(HeavyCorePressBlocks.HEAVY_CORE_PRESS.get());
 
                         Output.accept(SmithingTemplateItems.CRIMSON_AFTERGLOW_SMITHING_TEMPLATE.get());
                         Output.accept(SmithingTemplateItems.TRIAL_SMITHING_TEMPLATE.get());

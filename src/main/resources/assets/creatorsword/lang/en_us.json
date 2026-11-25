@@ -110,6 +110,10 @@
   "creatorsword.ponder.sword_pedestal.text_7": "Right-click a side with a wrench to change the pedestal's pose.",
   "creatorsword.ponder.sword_pedestal.text_8": "Right-click the bottom face with a wrench to show or hide the output shaft.",
 
+  "block.creatorsword.heavy_core_press": "Heavy Core Press",
+  "creatorsword.ponder.heavy_core_press.header": "Bulk Processing with the Heavy Core Press",
+  "creatorsword.ponder.heavy_core_press.text_1": "The Heavy Core Press can process items beneath it in bulk.",
+  "creatorsword.ponder.heavy_core_press.text_2": "Place a stack of items on a Depot beneath the press, or drop them directly below it.",
   "advancement.creatorsword.cogwheelshields_advancement_speed.title": "Mobile Crushing Wheels?!",
   "advancement.creatorsword.cogwheelshields_advancement_speed.description": "Hold a Cogwheel Shield spinning at 512 RPM in each hand at the same time.",
   "advancement.creatorsword.traveling_frog.title": "Traveling Frog",

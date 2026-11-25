@@ -9,6 +9,9 @@ import com.erix.creatorsword.item.frogport_grapple.FrogportGrappleItem;
 import com.erix.creatorsword.item.incomplete_creator_sword.IncompleteCreatorSwordItems;
 import com.erix.creatorsword.item.smithing_template.SmithingTemplateItems;
 import com.simibubi.create.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.erix.creatorsword.block.heavy_core_press.HeavyCorePressBlocks;
+import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlocks;
 import com.simibubi.create.foundation.item.TooltipModifier;
 import net.createmod.catnip.lang.FontHelper.Palette;
 import net.minecraft.world.item.Item;
@@ -28,6 +31,12 @@ public class ClientTooltipRegistration {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            TooltipModifier.REGISTRY.register(HeavyCorePressBlocks.HEAVY_CORE_PRESS.asItem(),
+                    new KineticStats(HeavyCorePressBlocks.HEAVY_CORE_PRESS.get()));
+            TooltipModifier.REGISTRY.register(SwordPedestalBlocks.SWORD_PEDESTAL.asItem(),
+                    new SwordPedestalTooltipModifier());
+            TooltipModifier.REGISTRY.register(SwordPedestalBlocks.BRASS_SWORD_PEDESTAL.asItem(),
+                    new SwordPedestalTooltipModifier());
             registerCreateTooltip(CogwheelShieldItems.COGWHEEL_SHIELD.get());
             registerCreateTooltip(FlywheelMaceItem.FLYWHEEL_MACE.get());
             TooltipModifier.REGISTRY.register(CaptureBoxItem.CAPTURE_BOX.get(),

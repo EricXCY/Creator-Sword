@@ -1,6 +1,7 @@
 package com.erix.creatorsword;
 
 import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlocks;
+import com.erix.creatorsword.block.heavy_core_press.HeavyCorePressBlocks;
 import com.erix.creatorsword.compat.aeronautics.FrogportAeronauticsCompat;
 import com.erix.creatorsword.compat.ftbultimine.CreatorSwordFTBUltimineCompat;
 import com.erix.creatorsword.config.CreatorSwordConfigs;
@@ -59,6 +60,7 @@ public class CreatorSword {
         CaptureBoxItem.ITEMS.register(modEventBus);
         CSItems.register(modEventBus);
         SwordPedestalBlocks.register();
+        HeavyCorePressBlocks.register();
         modEventBus.addListener(SwordPedestalBlocks::registerCapabilities);
         SmithingTemplateItems.register(modEventBus);
 
@@ -76,6 +78,7 @@ public class CreatorSword {
         modEventBus.addListener(CSDataGenerator::register);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
+            com.erix.creatorsword.block.heavy_core_press.HeavyCorePressRenderer.registerModels();
             KeyBindings.register(modEventBus);
             CogwheelShieldClientSetup.register(modEventBus);
             CogwheelShieldClientEvents.register();

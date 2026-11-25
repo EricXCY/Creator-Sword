@@ -110,6 +110,11 @@
   "creatorsword.ponder.sword_pedestal.text_7": "用扳手右键侧面改变姿态。",
   "creatorsword.ponder.sword_pedestal.text_8": "用扳手右键底面，可以显示或隐藏输出轴。",
 
+  "block.creatorsword.heavy_core_press": "重锤冲压机",
+  "creatorsword.ponder.heavy_core_press.header": "使用重锤冲压机批量处理物品",
+  "creatorsword.ponder.heavy_core_press.text_1": "重锤冲压机可以批量处理下方的物品。",
+  "creatorsword.ponder.heavy_core_press.text_2": "将整组物品放在冲压机下方的置物台上，或直接丢在下方，即可进行加工。",
+
   "advancement.creatorsword.cogwheelshields_advancement_speed.title": "移动的粉碎轮?!",
   "advancement.creatorsword.cogwheelshields_advancement_speed.description": "主副手同时持有转速达到 512 的齿轮盾。",
   "advancement.creatorsword.traveling_frog.title": "旅行青蛙",
