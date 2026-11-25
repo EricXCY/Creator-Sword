@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class NetheriteCreatorSwordItem extends BaseCreatorSwordItem {
     public NetheriteCreatorSwordItem(Properties properties) {
-        super(Tiers.NETHERITE, properties.fireResistant().durability(2031).attributes(SwordItem.createAttributes(Tiers.NETHERITE, 5, -2.3f)).rarity(Rarity.RARE));
+        super(Tiers.NETHERITE, properties.fireResistant().durability(2031).attributes(SwordItem.createAttributes(Tiers.NETHERITE, 5, -2.3f)).rarity(Rarity.UNCOMMON));
     }
 
     @Override
