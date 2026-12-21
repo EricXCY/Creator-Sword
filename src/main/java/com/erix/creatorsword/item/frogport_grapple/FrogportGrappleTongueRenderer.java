@@ -1,23 +1,17 @@
 package com.erix.creatorsword.item.frogport_grapple;
 
 import com.erix.creatorsword.CreatorSword;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -25,120 +19,51 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
 import javax.annotation.Nullable;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = CreatorSword.MODID, value = Dist.CLIENT)
 public class FrogportGrappleTongueRenderer {
 
-    private static final String KEY_HOOKED      = "FrogHooked";
-    private static final String KEY_PROGRESS    = "FrogTongueProgress";
-    private static final String KEY_ENTITY_ID   = "FrogHookEntityId";
-    private static final String KEY_HOOK_X      = "FrogHookX";
-    private static final String KEY_HOOK_Y      = "FrogHookY";
-    private static final String KEY_HOOK_Z      = "FrogHookZ";
-    private static final String KEY_PROGRESS_PREV = "FrogTongueProgressPrev";
+    private static final Matrix4f WORLD_TO_CLIP = new Matrix4f();
 
     private static final ResourceLocation TONGUE_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(CreatorSword.MODID, "textures/misc/tongue.png");
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES)
-            return;
-
-        Minecraft mc = Minecraft.getInstance();
-        LocalPlayer player = mc.player;
-        if (player == null) return;
-
-        float partialTicks = event.getPartialTick().getGameTimeDeltaTicks();
-        MultiBufferSource buffer = mc.renderBuffers().bufferSource();
-        Camera camera = event.getCamera();
-
-        for (InteractionHand hand : InteractionHand.values()) {
-            ItemStack stack = player.getItemInHand(hand);
-            if (!(stack.getItem() instanceof FrogportGrappleItem)) continue;
-
-            CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-            CompoundTag tag = data.copyTag();
-
-            boolean hooked = tag.getBoolean(KEY_HOOKED);
-            if (!hooked) continue;
-
-            float curr = Mth.clamp(tag.getFloat(KEY_PROGRESS), 0f, 1f);
-            float prev = Mth.clamp(tag.getFloat(KEY_PROGRESS_PREV), 0f, 1f);
-
-            if (!tag.contains(KEY_PROGRESS_PREV)) {
-                prev = curr;
-            }
-
-            float renderProgress = Mth.lerp(partialTicks, prev, curr);
-            renderProgress = Mth.clamp(renderProgress, 0f, 1f);
-
-            if (renderProgress <= 0f) continue;
-
-            Vec3 hookPos = getHookEndPos(tag, partialTicks);
-            if (hookPos == null) continue;
-
-            Vec3 start = getTongueStart(player, hand, partialTicks);
-            Vec3 direction = hookPos.subtract(start);
-            if (direction.lengthSqr() < 1e-4) continue;
-
-            Vec3 end = start.add(direction.scale(renderProgress));
-
-            drawTongue(start, end, event.getPoseStack(), buffer, camera);
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+            WORLD_TO_CLIP.set(event.getProjectionMatrix()).mul(event.getModelViewMatrix());
         }
     }
 
+    static void render(PoseStack itemPose, MultiBufferSource buffer, CompoundTag tag,
+                       float partialTick, float progress, boolean firstPerson) {
+        Vec3 hook = getHookEndPos(tag, partialTick);
+        if (hook == null) return;
 
-    private static Vec3 getTongueStart(LocalPlayer player, InteractionHand hand, float partialTick) {
-        Minecraft mc = Minecraft.getInstance();
-        Camera camera = mc.gameRenderer.getMainCamera();
-
-        HumanoidArm mainArm = player.getMainArm();
-        HumanoidArm armForHand = hand == InteractionHand.MAIN_HAND ? mainArm : mainArm.getOpposite();
-        int armSign = armForHand == HumanoidArm.RIGHT ? 1 : -1;
-
-        if (mc.options.getCameraType().isFirstPerson() && player == mc.player) {
-            Vec3 camPos = camera.getPosition();
-
-            org.joml.Vector3f lookF = camera.getLookVector();
-            org.joml.Vector3f upF = camera.getUpVector();
-            org.joml.Vector3f leftF = camera.getLeftVector();
-
-            Vec3 forward = new Vec3(lookF.x(), lookF.y(), lookF.z()).normalize();
-            Vec3 up = new Vec3(upF.x(), upF.y(), upF.z()).normalize();
-            Vec3 right = new Vec3(-leftF.x(), -leftF.y(), -leftF.z()).normalize();
-
-            double forwardOffset = 0.3;        // 前后
-            double sideOffset = 0.23 * armSign;  // 左右
-            double downOffset = -0.13;           // 上下
-
-            return camPos
-                    .add(forward.scale(forwardOffset))
-                    .add(right.scale(sideOffset))
-                    .add(up.scale(downOffset));
-        } else {
-            float bodyYaw = Mth.lerp(partialTick, player.yBodyRotO, player.yBodyRot) * ((float)Math.PI / 180F);
-            double sin = Mth.sin(bodyYaw);
-            double cos = Mth.cos(bodyYaw);
-            double side = armSign * 0.35;
-            float crouchOffset = player.isCrouching() ? -0.1875F : 0.0F;
-
-            return new Vec3(
-                    Mth.lerp(partialTick, player.xo, player.getX()) - cos * side - sin * 0.6,
-                    Mth.lerp(partialTick, player.yo, player.getY()) + player.getEyeHeight() - 0.7 + crouchOffset,
-                    Mth.lerp(partialTick, player.zo, player.getZ()) - sin * side + cos * 0.6
-            );
+        Vector3f mouth = itemPose.last().pose().transformPosition(0, -2 / 16f, -4 / 16f, new Vector3f());
+        Vec3 start = new Vec3(mouth);
+        Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        Vec3 target = hook.subtract(camera);
+        if (firstPerson) {
+            Matrix4f clipToHand = new Matrix4f(RenderSystem.getProjectionMatrix())
+                    .mul(RenderSystem.getModelViewMatrix()).invert();
+            Vector3f point = clipToHand.mul(WORLD_TO_CLIP).transformProject(target.toVector3f());
+            if (!point.isFinite()) return;
+            target = new Vec3(point);
         }
+        drawTongue(start, start.lerp(target, progress), buffer, firstPerson ? 0.13 : 0.05);
     }
-
 
     @Nullable
     private static Vec3 getHookEndPos(CompoundTag tag, float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
 
-        int entityId = tag.getInt(KEY_ENTITY_ID);
+        int entityId = tag.getInt(FrogportGrappleItem.KEY_ENTITY_ID);
         if (entityId != 0 && mc.level != null) {
             Entity e = mc.level.getEntity(entityId);
             if (e != null) {
@@ -149,19 +74,14 @@ public class FrogportGrappleTongueRenderer {
             }
         }
 
-        if (tag.contains(KEY_HOOK_X) && mc.level != null) {
+        if (tag.contains(FrogportGrappleItem.KEY_HOOK_X) && mc.level != null) {
             return FrogportHookTargetResolver.resolveCurrentWorldPos(mc.level, tag);
         }
 
         return null;
     }
 
-    private static void drawTongue(Vec3 start, Vec3 end,
-                                   PoseStack poseStack,
-                                   MultiBufferSource buffer,
-                                   Camera camera) {
-
-        Vec3 camPos = camera.getPosition();
+    private static void drawTongue(Vec3 start, Vec3 end, MultiBufferSource buffer, double halfWidth) {
         Vec3 dir = end.subtract(start);
         if (dir.lengthSqr() < 1e-4) return;
 
@@ -170,7 +90,6 @@ public class FrogportGrappleTongueRenderer {
             side = dir.cross(new Vec3(1, 0, 0));
         }
 
-        double halfWidth = 0.05;
         side = side.normalize().scale(halfWidth);
 
         Vec3 s1 = start.add(side);
@@ -178,11 +97,8 @@ public class FrogportGrappleTongueRenderer {
         Vec3 e1 = end.add(side);
         Vec3 e2 = end.subtract(side);
 
-        poseStack.pushPose();
-        poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
-
         VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(TONGUE_TEXTURE));
-        PoseStack.Pose pose = poseStack.last();
+        PoseStack.Pose pose = new PoseStack().last();
 
         Vec3 normal = dir.cross(side).normalize();
         float nx = (float) normal.x;
@@ -208,8 +124,6 @@ public class FrogportGrappleTongueRenderer {
         put(vc, pose, e1, r, g, b, a, light, -nx, -ny, -nz, U0, V1);
         put(vc, pose, e2, r, g, b, a, light, -nx, -ny, -nz, U1, V1);
         put(vc, pose, s2, r, g, b, a, light, -nx, -ny, -nz, U1, V0);
-
-        poseStack.popPose();
     }
 
     private static void put(VertexConsumer vc, PoseStack.Pose pose,

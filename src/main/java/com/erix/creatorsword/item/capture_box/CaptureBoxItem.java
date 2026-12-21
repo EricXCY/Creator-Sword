@@ -135,6 +135,10 @@ public class CaptureBoxItem extends Item {
             return false;
 
         BlockPos spawnBlockPos = hit.getBlockPos().relative(hit.getDirection());
+        if (!level.mayInteract(player, hit.getBlockPos()) || !level.mayInteract(player, spawnBlockPos)
+                || !player.mayUseItemAt(spawnBlockPos, hit.getDirection(), stack)
+                || !type.isEnabled(level.enabledFeatures()))
+            return false;
         Vec3 spawnPos = Vec3.atBottomCenterOf(spawnBlockPos);
 
         Entity entity = type.create(level);
@@ -206,7 +210,8 @@ public class CaptureBoxItem extends Item {
 
     private static boolean isSpawnerInsertionEnabled() {
         var config = CreatorSwordConfigs.server();
-        return config != null && config.specification.isLoaded() && config.captureBox.allowSpawnerInsertion.get();
+        return config != null && config.specification != null && config.specification.isLoaded()
+                && config.captureBox.allowSpawnerInsertion.get();
     }
 
     private static boolean insertIntoSpawner(Level level, Player player, ItemStack stack, BlockHitResult hit,

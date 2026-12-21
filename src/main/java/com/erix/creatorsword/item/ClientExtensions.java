@@ -13,9 +13,6 @@ import com.erix.creatorsword.item.flywheel_mace.FlywheelMaceItem;
 import com.erix.creatorsword.item.flywheel_mace.FlywheelMaceRenderer;
 import com.erix.creatorsword.item.frogport_grapple.FrogportGrappleItem;
 import com.erix.creatorsword.item.frogport_grapple.FrogportGrappleItemRender;
-import com.erix.creatorsword.item.incomplete_creator_sword.IncompleteCreatorSwordItemRenderer;
-import com.erix.creatorsword.item.incomplete_creator_sword.IncompleteCreatorSwordItems;
-import com.erix.creatorsword.item.incomplete_creator_sword.IncompleteNetheriteCreatorSwordItemRenderer;
 import com.simibubi.create.foundation.item.render.SimpleCustomRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -38,11 +35,6 @@ public final class ClientExtensions {
         event.registerItem(SimpleCustomRenderer.create(mace, new FlywheelMaceRenderer()), mace);
         var grapple = FrogportGrappleItem.FROGPORT_GRAPPLE.get();
         event.registerItem(SimpleCustomRenderer.create(grapple, new FrogportGrappleItemRender()), grapple);
-        var incomplete = IncompleteCreatorSwordItems.INCOMPLETE_CREATOR_SWORD.get();
-        event.registerItem(SimpleCustomRenderer.create(incomplete, new IncompleteCreatorSwordItemRenderer()), incomplete);
-        var incompleteNetherite = IncompleteCreatorSwordItems.INCOMPLETE_NETHERITE_CREATOR_SWORD.get();
-        event.registerItem(SimpleCustomRenderer.create(incompleteNetherite, new IncompleteNetheriteCreatorSwordItemRenderer()), incompleteNetherite);
-
         var fluids = List.of(CSFluids.OMINOUS_ESSENCE, CSFluids.OMINOUS_ESSENCE_II,
                 CSFluids.OMINOUS_ESSENCE_III, CSFluids.OMINOUS_ESSENCE_IV, CSFluids.OMINOUS_ESSENCE_V);
         for (int level = 0; level < fluids.size(); level++) {

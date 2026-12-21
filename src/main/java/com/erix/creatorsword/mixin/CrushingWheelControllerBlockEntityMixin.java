@@ -32,31 +32,28 @@ public abstract class CrushingWheelControllerBlockEntityMixin {
         if (input0.isEmpty())
             return;
 
-        if (!(input0.getItem() instanceof CaptureBoxItem))
-            return;
-        if (!CaptureBoxItem.hasCapturedMob(input0))
-            return;
+        if (input0.getItem() instanceof CaptureBoxItem && CaptureBoxItem.hasCapturedMob(input0)) {
+            List<ItemStack> out = new ArrayList<>();
 
-        List<ItemStack> out = new ArrayList<>();
+            List<ItemStack> drops = CaptureBoxLoot.rollLoot(
+                    sl,
+                    input0,
+                    CreateDamageSources.crush(sl),
+                    null,
+                    null,
+                    null,
+                    null
+            );
 
-        List<ItemStack> drops = CaptureBoxLoot.rollLoot(
-                sl,
-                input0,
-                CreateDamageSources.crush(sl),
-                null,
-                null,
-                null,
-                null
-        );
+            for (ItemStack s : drops)
+                ItemHelper.addToList(s, out);
 
-        for (ItemStack s : drops)
-            ItemHelper.addToList(s, out);
+            inventory.clear();
+            for (int i = 0; i < out.size() && i + 1 < inventory.getSlots(); i++) {
+                inventory.setStackInSlot(i + 1, out.get(i));
+            }
 
-        inventory.clear();
-        for (int i = 0; i < out.size() && i + 1 < inventory.getSlots(); i++) {
-            inventory.setStackInSlot(i + 1, out.get(i));
+            ci.cancel();
         }
-
-        ci.cancel();
     }
 }

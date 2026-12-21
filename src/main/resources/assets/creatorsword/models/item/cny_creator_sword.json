@@ -1,18 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "creatorsword:item/creator_sword/chinese_new_year_netherite_sword",
   "textures": {
     "particle": "creatorsword:item/creator_sword/chinese_new_year_netherite_sword"
-  },
-  "display": {
-    "thirdperson_righthand": { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] },
-    "thirdperson_lefthand":  { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] },
-
-    "firstperson_righthand": { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] },
-    "firstperson_lefthand":  { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] },
-
-    "ground": { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] },
-    "gui":    { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] },
-    "head":   { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] },
-    "fixed":  { "rotation": [0,0,0], "translation": [0,0,0], "scale": [1,1,1] }
   }
 }

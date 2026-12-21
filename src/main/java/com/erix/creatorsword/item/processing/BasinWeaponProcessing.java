@@ -8,18 +8,17 @@ import com.simibubi.create.content.processing.basin.BasinRecipe;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import java.util.Comparator;
 
 final class BasinWeaponProcessing {
     private static final int MAX_BASIN_OPERATIONS = 256;
     private BasinWeaponProcessing() {}
 
     static boolean process(BasinBlockEntity basin, boolean execute) {
+        var level = basin.getLevel();
+        if (level == null) return false;
+
         boolean changed = false;
-        var recipe = basin.getLevel().getRecipeManager().getRecipes().stream()
-                .filter(BasinWeaponProcessing::isBasinPressRecipe)
-                .sorted(Comparator.<RecipeHolder<?>>comparingInt(r -> -r.value().getIngredients().size())
-                        .thenComparing(r -> r.id().toString()))
+        var recipe = BasinPressRecipeCache.get(level.getRecipeManager()).stream()
                 .filter(r -> BasinRecipe.match(basin, r.value())).findFirst();
         if (recipe.isEmpty()) return false;
         if (!execute) return true;
@@ -35,7 +34,7 @@ final class BasinWeaponProcessing {
         return changed;
     }
 
-    private static boolean isBasinPressRecipe(RecipeHolder<?> holder) {
+    static boolean isBasinPressRecipe(RecipeHolder<?> holder) {
         Recipe<?> recipe = holder.value();
         return recipe.getType() == AllRecipeTypes.COMPACTING.getType()
                 || recipe instanceof CraftingRecipe && !(recipe instanceof MechanicalCraftingRecipe)

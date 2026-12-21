@@ -39,6 +39,7 @@ public class HeavyCorePressBlocks {
 
     public static final BlockEntityEntry<HeavyCorePressBlockEntity> HEAVY_CORE_PRESS_ENTITY =
             REGISTRATE.blockEntity("heavy_core_press", HeavyCorePressBlockEntity::new)
+                    .visual(() -> HeavyCorePressVisual::new)
                     .validBlocks(HEAVY_CORE_PRESS)
                     .renderer(() -> HeavyCorePressRenderer::new)
                     .register();

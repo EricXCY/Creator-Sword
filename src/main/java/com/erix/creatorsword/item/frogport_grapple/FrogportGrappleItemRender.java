@@ -6,7 +6,10 @@ import com.simibubi.create.foundation.item.render.CustomRenderedItemModel;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModelRenderer;
 import com.simibubi.create.foundation.item.render.PartialItemModelRenderer;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -33,43 +36,23 @@ public class FrogportGrappleItemRender extends CustomRenderedItemModelRenderer {
                           int light,
                           int overlay) {
 
-        CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-        var tag = data.copyTag();
-        float progress = Mth.clamp(tag.getFloat("FrogTongueProgress"), 0.0f, 1.0f);
-        float headPitch = Mth.lerp(progress, 0, 40f);
+        var mc = Minecraft.getInstance();
+        if (transformType.firstPerson() && mc.player != null) {
+            boolean right = transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
+            boolean main = right == (mc.player.getMainArm() == HumanoidArm.RIGHT);
+            stack = mc.player.getItemInHand(main ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+        }
+        var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        float partialTick = mc.getTimer().getGameTimeDeltaPartialTick(false);
+        float progress = tag.getBoolean(FrogportGrappleItem.KEY_HOOKED)
+                ? Mth.lerp(partialTick, tag.getFloat(FrogportGrappleItem.KEY_PROGRESS_PREV),
+                        tag.getFloat(FrogportGrappleItem.KEY_PROGRESS)) : 0f;
+        float headPitch = 40f * progress;
 
         ms.pushPose();
 
-        switch (transformType) {
-            case GUI -> {
-                ms.mulPose(Axis.XP.rotationDegrees(34f));
-                ms.mulPose(Axis.YP.rotationDegrees(130f));
-                ms.translate(0f, 1f / 16f, 0f);
-                ms.scale(0.6f, 0.6f, 0.6f);
-            }
-            case FIRST_PERSON_RIGHT_HAND -> {
-                ms.translate(5f / 16f, 0, -7f / 16f);
-                ms.scale(0.6f, 0.6f, 0.6f);
-            }
-            case FIRST_PERSON_LEFT_HAND -> {
-                ms.translate(-5f / 16f, 0, -7f / 16f);
-                ms.scale(0.6f, 0.6f, 0.6f);
-            }
-            case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
-                ms.translate(0f, 1.75f / 16f, 0f);
-                ms.scale(0.4f, 0.4f, 0.4f);
-            }
-            case GROUND -> {
-                ms.scale(0.6f, 0.6f, 0.6f);
-            }
-            case FIXED -> {
-                ms.mulPose(Axis.XP.rotationDegrees(-90f));
-                ms.mulPose(Axis.YP.rotationDegrees(-900f));
-                ms.translate(0f, 0.3f, 0f);
-            }
-            default -> {
-                ms.scale(0.5f, 0.5f, 0.5f);
-            }
+        if (transformType == ItemDisplayContext.NONE) {
+            ms.scale(0.5f, 0.5f, 0.5f);
         }
 
         renderer.render(BODY.get(), light);
@@ -85,6 +68,14 @@ public class FrogportGrappleItemRender extends CustomRenderedItemModelRenderer {
         renderer.render(HEAD_GOGGLES.get(), light);
         ms.popPose();
 
+        if (progress > 0 && mc.player != null && stack.getItem() instanceof FrogportGrappleItem) {
+            boolean thirdPerson = transformType == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                    || transformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+            if (transformType.firstPerson() || (thirdPerson && !mc.options.getCameraType().isFirstPerson()
+                    && (stack == mc.player.getMainHandItem() || stack == mc.player.getOffhandItem()))) {
+                FrogportGrappleTongueRenderer.render(ms, buffer, tag, partialTick, progress, transformType.firstPerson());
+            }
+        }
         ms.popPose();
     }
 }

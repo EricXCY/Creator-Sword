@@ -27,64 +27,11 @@ public class BaseCreatorSwordItemRenderer extends CustomRenderedItemModelRendere
                           MultiBufferSource buffer, int light, int overlay) {
         float rotationAngle = ScrollValueHandler.getScroll(AnimationTickHolder.getPartialTicks());
 
-        ms.pushPose();
-
-        switch (transformType) {
-            case THIRD_PERSON_RIGHT_HAND -> {
-                ms.mulPose(Axis.YP.rotationDegrees(-174));
-                ms.mulPose(Axis.ZP.rotationDegrees(6));
-                ms.translate(1 / 16f, 1.75 / 16f, 0.75 / 16f);
-            }
-            case THIRD_PERSON_LEFT_HAND -> {
-                ms.mulPose(Axis.YP.rotationDegrees(-174));
-                ms.mulPose(Axis.ZP.rotationDegrees(-6));
-                ms.translate(-1 / 16f, 1.75 / 16f, 0.75 / 16f);
-            }
-            case FIRST_PERSON_RIGHT_HAND -> {
-                ms.mulPose(Axis.XP.rotationDegrees(-4.5f));
-                ms.mulPose(Axis.YP.rotationDegrees(180));
-                ms.mulPose(Axis.ZP.rotationDegrees(10));
-                ms.translate(-1 / 16f, 0.75 / 16f, 0.25 / 16f);
-                ms.scale(0.85f, 0.85f, 0.85f);
-            }
-            case FIRST_PERSON_LEFT_HAND -> {
-                ms.mulPose(Axis.XP.rotationDegrees(-4.5f));
-                ms.mulPose(Axis.YP.rotationDegrees(180));
-                ms.mulPose(Axis.ZP.rotationDegrees(-10));
-                ms.translate(1 / 16f, 0.75 / 16f, 0.25 / 16f);
-                ms.scale(0.85f, 0.85f, 0.85f);
-            }
-            case GROUND -> {
-                ms.mulPose(Axis.XP.rotationDegrees(-90));
-                ms.mulPose(Axis.YP.rotationDegrees(-124));
-                ms.scale(0.77f, 0.77f, 0.77f);
-            }
-            case GUI -> {
-                ms.mulPose(Axis.XP.rotationDegrees(-90));
-                ms.mulPose(Axis.YP.rotationDegrees(-50));
-                ms.mulPose(Axis.ZP.rotationDegrees(-90));
-                ms.translate(-1 / 16f, -3.5 / 16f, 0);
-                ms.scale(0.8f, 0.8f, 0.8f);
-            }
-            case HEAD -> {
-                ms.mulPose(Axis.XP.rotationDegrees(143));
-                ms.translate(0, 13 / 16f, -6 / 16f);
-            }
-            case FIXED -> {
-                ms.mulPose(Axis.YP.rotationDegrees(90));
-                ms.translate(0.5 / 16f, 0.5 / 16f, -0.75 / 16f);
-            }
-            default -> {
-            }
-        }
-
         renderer.render(swordModel.get(), light);
 
         ms.pushPose();
         ms.mulPose(Axis.YP.rotationDegrees(rotationAngle));
         renderer.render(gearModel.get(), light);
-        ms.popPose();
-
         ms.popPose();
     }
 }

@@ -38,11 +38,18 @@ public class BaseCogwheelShieldRenderer extends CustomRenderedItemModelRenderer 
                           MultiBufferSource buffer, int light, int overlay) {
         ms.pushPose();
 
-        applyTransform(stack, transformType, ms);
+        if (transformType.firstPerson() && isBlockingWith(stack)) {
+            float side = transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND ? 1 : -1;
+            ms.scale(1 / 0.9f, 1 / 0.25f, 1 / 0.9f);
+            ms.translate(-8 / 16f, -2.5f / 16f, -side / 16f);
+            ms.mulPose(Axis.ZP.rotationDegrees(-5));
+            ms.translate(8 / 16f, 4 / 16f, 0);
+            ms.scale(0.9f, 0.25f, 0.9f);
+        }
 
         renderer.render(handleModel.get(), light);
 
-        float rotationAngle = getVisualRotationAngle(stack, transformType);
+        float rotationAngle = getVisualRotationAngle(transformType);
 
         ms.pushPose();
         ms.mulPose(Axis.YP.rotationDegrees(rotationAngle));
@@ -50,71 +57,6 @@ public class BaseCogwheelShieldRenderer extends CustomRenderedItemModelRenderer 
         ms.popPose();
 
         ms.popPose();
-    }
-
-    private void applyTransform(ItemStack stack, ItemDisplayContext transformType, PoseStack ms) {
-        switch (transformType) {
-            case THIRD_PERSON_RIGHT_HAND -> {
-                ms.mulPose(Axis.YP.rotationDegrees(90));
-                ms.translate(-1f / 16f, 2 / 16f, 1 / 16f);
-                ms.scale(0.6f, 0.6f, 0.6f);
-            }
-            case THIRD_PERSON_LEFT_HAND -> {
-                ms.mulPose(Axis.YP.rotationDegrees(90));
-                ms.translate(-1f / 16f, 2 / 16f, -1 / 16f);
-                ms.scale(0.6f, 0.6f, 0.6f);
-            }
-            case FIRST_PERSON_RIGHT_HAND -> {
-                boolean blocking = isBlockingWith(stack);
-
-                if (blocking) {
-                    ms.mulPose(Axis.XP.rotationDegrees(275));
-                    ms.mulPose(Axis.YP.rotationDegrees(90));
-                    ms.translate(8 / 16f, 4f / 16f, 4 / 16f);
-                    ms.scale(0.9f, 0.25f, 0.9f);
-                } else {
-                    ms.mulPose(Axis.XP.rotationDegrees(280));
-                    ms.mulPose(Axis.YP.rotationDegrees(90));
-                    ms.translate(8 / 16f, 2.5f / 16f, 5 / 16f);
-                    ms.scale(0.9f, 0.25f, 0.9f);
-                }
-            }
-            case FIRST_PERSON_LEFT_HAND -> {
-                boolean blocking = isBlockingWith(stack);
-
-                if (blocking) {
-                    ms.mulPose(Axis.XP.rotationDegrees(275));
-                    ms.mulPose(Axis.YP.rotationDegrees(90));
-                    ms.translate(8 / 16f, 4f / 16f, -4 / 16f);
-                    ms.scale(0.9f, 0.25f, 0.9f);
-                } else {
-                    ms.mulPose(Axis.XP.rotationDegrees(280));
-                    ms.mulPose(Axis.YP.rotationDegrees(90));
-                    ms.translate(8 / 16f, 2.5f / 16f, -5 / 16f);
-                    ms.scale(0.9f, 0.25f, 0.9f);
-                }
-            }
-            case GROUND -> {
-                ms.mulPose(Axis.XP.rotationDegrees(-180));
-                ms.mulPose(Axis.ZP.rotationDegrees(10));
-                ms.scale(0.5f, 0.5f, 0.5f);
-            }
-            case GUI -> {
-                ms.mulPose(Axis.XP.rotationDegrees(76));
-                ms.mulPose(Axis.ZP.rotationDegrees(29));
-                ms.scale(0.5f, 0.5f, 0.5f);
-            }
-            case HEAD -> {
-                ms.translate(0, 5.75f / 16f, 0);
-                ms.scale(0.75f, 0.75f, 0.75f);
-            }
-            case FIXED -> {
-                ms.mulPose(Axis.XP.rotationDegrees(-90));
-                ms.scale(0.7f, 0.7f, 0.7f);
-            }
-            default -> {
-            }
-        }
     }
 
     private boolean isBlockingWith(ItemStack stack) {
@@ -125,7 +67,7 @@ public class BaseCogwheelShieldRenderer extends CustomRenderedItemModelRenderer 
                 && player.getUseItem().is(stack.getItem());
     }
 
-    private float getVisualRotationAngle(ItemStack stack, ItemDisplayContext transformType) {
+    private float getVisualRotationAngle(ItemDisplayContext transformType) {
         LocalPlayer player = Minecraft.getInstance().player;
 
         if (player == null)

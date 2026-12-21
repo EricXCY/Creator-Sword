@@ -40,14 +40,17 @@ public class SwordPedestalBlockEntity extends GeneratingKineticBlockEntity {
             checkSlot(slot);
             return 1;
         }
-        @Override public boolean isItemValid(int slot, ItemStack stack) {
+        @Override public boolean isItemValid(int slot, @NotNull ItemStack stack) {
             checkSlot(slot);
             return SwordPedestalTags.accepts(stack);
         }
         @Override public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
             checkSlot(slot);
             if (!isItemValid(slot, stack) || hasHeldItem() || level == null || isRemoved()) return stack;
-            if (!simulate && (level.isClientSide || !SwordPedestalBlockEntity.this.insertItem(stack))) return stack;
+            if (!simulate) {
+                if (level.isClientSide) return stack;
+                storeItem(stack);
+            }
             return stack.copyWithCount(stack.getCount() - 1);
         }
         @Override public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
@@ -102,19 +105,16 @@ public class SwordPedestalBlockEntity extends GeneratingKineticBlockEntity {
         if (!heldItem.isEmpty() || !SwordPedestalTags.accepts(stack)) return false;
         if (level == null) return false;
         if (level.isClientSide) return true;
-        if (!insertItem(stack)) return false;
+        storeItem(stack);
         if (!player.isCreative()) stack.shrink(1);
         return true;
     }
-    private boolean insertItem(ItemStack stack) {
-        if (level == null || level.isClientSide || hasHeldItem() || !SwordPedestalTags.accepts(stack))
-            return false;
+    private void storeItem(ItemStack stack) {
         syncDirectionWithNetwork();
         if (targetSpeed != null && getTheoreticalSpeed() != 0)
             targetSpeed.setValue((int) Math.copySign(Math.abs(targetSpeed.getValue()), getTheoreticalSpeed()));
         heldItem = stack.copyWithCount(1);
         changed();
-        return true;
     }
     public ItemStack extract() {
         if (level == null || level.isClientSide || heldItem.isEmpty()) return ItemStack.EMPTY;
@@ -129,8 +129,8 @@ public class SwordPedestalBlockEntity extends GeneratingKineticBlockEntity {
     }
     private void changed() {
         setChanged();
+        // Create also synchronizes the block entity when updating its generation.
         updateGeneratedRotation();
-        sendData();
         if (level != null) level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
     }
     @Override public void destroy() {

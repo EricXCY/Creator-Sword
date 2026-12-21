@@ -4,14 +4,16 @@ import com.erix.creatorsword.CreatorSword;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import net.createmod.catnip.render.CachedBuffers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.jetbrains.annotations.NotNull;
 
 public class HeavyCorePressRenderer extends KineticBlockEntityRenderer<HeavyCorePressBlockEntity> {
-    private static final PartialModel HEAD =
+    static final PartialModel HEAD =
             PartialModel.of(CreatorSword.asResource("block/heavy_core_press/head"));
 
     public static void registerModels() {
@@ -23,13 +25,14 @@ public class HeavyCorePressRenderer extends KineticBlockEntityRenderer<HeavyCore
     }
 
     @Override
-    public boolean shouldRenderOffScreen(HeavyCorePressBlockEntity be) {
+    public boolean shouldRenderOffScreen(@NotNull HeavyCorePressBlockEntity be) {
         return true;
     }
 
     @Override
     protected void renderSafe(HeavyCorePressBlockEntity be, float partialTicks, PoseStack pose,
                               MultiBufferSource buffers, int light, int overlay) {
+        if (VisualizationManager.supportsVisualization(be.getLevel())) return;
         var state = be.getBlockState();
         var target = buffers.getBuffer(RenderType.solid());
         renderRotatingBuffer(be, CachedBuffers.block(shaft(getRotationAxisOf(be))), pose, target, light);

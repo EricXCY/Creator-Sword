@@ -26,7 +26,8 @@ public final class CaptureBoxLoot {
 
     public static int getLootRolls() {
         var config = CreatorSwordConfigs.server();
-        return config == null || !config.specification.isLoaded() ? 3 : config.captureBox.lootRolls.get();
+        if (config == null || config.specification == null || !config.specification.isLoaded()) return 3;
+        return config.captureBox.lootRolls.get();
     }
 
     public static Optional<List<ItemStack>> tryRollLoot(
@@ -38,9 +39,6 @@ public final class CaptureBoxLoot {
             @Nullable Player lastDamagePlayer,
             @Nullable ItemStack tool
     ) {
-        if (!CaptureBoxItem.hasCapturedMob(captureBox))
-            return Optional.empty();
-
         EntityType<?> type = CaptureBoxItem.getStoredEntityType(captureBox);
         CompoundTag entityNbt = CaptureBoxItem.getCapturedEntityNbt(captureBox);
         if (type == null || entityNbt == null)
@@ -110,9 +108,5 @@ public final class CaptureBoxLoot {
     ) {
         return tryRollLoot(level, captureBox, damageSource, attackingEntity, directAttackingEntity, lastDamagePlayer, tool)
                 .orElse(List.of());
-    }
-
-    public static List<ItemStack> rollLoot(ServerLevel level, ItemStack captureBox, @Nullable Player lastDamagePlayer) {
-        return rollLoot(level, captureBox, null, null, null, lastDamagePlayer, null);
     }
 }

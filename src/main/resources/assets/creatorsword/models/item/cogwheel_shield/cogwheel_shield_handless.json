@@ -1,4 +1,5 @@
 {
+	"gui_light": "front",
 	"credit": "Made with Blockbench",
 	"parent": "create:block/large_wheels",
 	"textures": {
@@ -227,23 +228,23 @@
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [0, 90, 0],
-			"translation": [1, 2.25, 2.75],
-			"scale": [0.7, 0.7, 0.7]
+			"translation": [1, 2, 1],
+			"scale": [0.6, 0.6, 0.6]
 		},
 		"thirdperson_lefthand": {
-			"rotation": [0, 90, 0],
-			"translation": [1, 2.25, 2.75],
-			"scale": [0.7, 0.7, 0.7]
+			"rotation": [0, -90, 0],
+			"translation": [1, 2, 1],
+			"scale": [0.6, 0.6, 0.6]
 		},
 		"firstperson_righthand": {
-			"rotation": [100, 90, 0],
-			"translation": [8, -7.5, -1],
-			"scale": [1, 0.25, 1]
+			"rotation": [-80, 90, 0],
+			"translation": [5.0, -7.444342, -3.851205],
+			"scale": [0.9, 0.25, 0.9]
 		},
 		"firstperson_lefthand": {
-			"rotation": [100, 90, 0],
-			"translation": [8, -7.5, -1],
-			"scale": [1, 0.25, 1]
+			"rotation": [-80, -90, 0],
+			"translation": [5.0, -7.444342, -3.851205],
+			"scale": [0.9, 0.25, 0.9]
 		},
 		"ground": {
 			"rotation": [-180, 0, 10],

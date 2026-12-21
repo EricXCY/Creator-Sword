@@ -20,7 +20,7 @@ public class IncompleteCreatorSwordItem extends WrenchItem {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        // Suppress WrenchItem's legacy renderer; ClientExtensions registers ours.
+        // Use the static item model instead of WrenchItem's renderer.
     }
 
 }

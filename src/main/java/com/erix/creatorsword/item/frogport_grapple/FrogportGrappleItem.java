@@ -34,15 +34,14 @@ import javax.annotation.Nullable;
 
 public class FrogportGrappleItem extends Item implements CustomArmPoseItem {
 
-    private static final String KEY_PHASE = "FrogTonguePhase";
-    private static final String KEY_PROGRESS = "FrogTongueProgress";
-    private static final String KEY_HOOKED = "FrogHooked";
+    static final String KEY_PROGRESS = "FrogTongueProgress";
+    static final String KEY_HOOKED = "FrogHooked";
     private static final String KEY_IS_ENTITY = "FrogHookIsEntity";
-    private static final String KEY_ENTITY_ID = "FrogHookEntityId";
+    static final String KEY_ENTITY_ID = "FrogHookEntityId";
     public static final String KEY_HOOK_X = "FrogHookX";
     public static final String KEY_HOOK_Y = "FrogHookY";
     public static final String KEY_HOOK_Z = "FrogHookZ";
-    private static final String KEY_PROGRESS_PREV = "FrogTongueProgressPrev";
+    static final String KEY_PROGRESS_PREV = "FrogTongueProgressPrev";
 
     private static final ResourceLocation STAT_GRAPPLE_TRAVEL = FrogportGrappleTravelStat.ID;
     private static final int TRAVEL_TARGET = 100000;
@@ -174,7 +173,7 @@ public class FrogportGrappleItem extends Item implements CustomArmPoseItem {
         boolean hooked = tag.getBoolean(KEY_HOOKED);
 
         if (!isInHand) {
-            if (hooked || tag.getInt(KEY_PHASE) != 0) {
+            if (hooked) {
                 playRetractAndClear(level, player, stack);
             }
             return;
@@ -263,8 +262,8 @@ public class FrogportGrappleItem extends Item implements CustomArmPoseItem {
     private static void startEntityHook(ItemStack stack, LivingEntity living) {
         CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> {
             t.putBoolean(KEY_HOOKED, true);
-            t.putInt(KEY_PHASE, 1);
-            t.putFloat(KEY_PROGRESS, 0.0f);
+            t.remove(KEY_PROGRESS);
+            t.remove(KEY_PROGRESS_PREV);
 
             t.putBoolean(KEY_IS_ENTITY, true);
             t.putInt(KEY_ENTITY_ID, living.getId());
@@ -285,8 +284,8 @@ public class FrogportGrappleItem extends Item implements CustomArmPoseItem {
             t.putDouble(KEY_HOOK_Y, target.worldPos().y);
             t.putDouble(KEY_HOOK_Z, target.worldPos().z);
 
-            t.putInt(KEY_PHASE, 1);
-            t.putFloat(KEY_PROGRESS, 0.0f);
+            t.remove(KEY_PROGRESS);
+            t.remove(KEY_PROGRESS_PREV);
 
             t.putBoolean(KEY_IS_ENTITY, false);
             t.remove(KEY_ENTITY_ID);
@@ -316,7 +315,8 @@ public class FrogportGrappleItem extends Item implements CustomArmPoseItem {
         if (!level.isClientSide) {
             CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> {
                 t.putBoolean(KEY_HOOKED, false);
-                t.putInt(KEY_PHASE, 3);
+                t.remove(KEY_PROGRESS);
+                t.remove(KEY_PROGRESS_PREV);
             });
         }
     }
@@ -436,44 +436,14 @@ public class FrogportGrappleItem extends Item implements CustomArmPoseItem {
         CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag tag = data.copyTag();
 
-        int phase = tag.getInt(KEY_PHASE);
+        if (!tag.getBoolean(KEY_HOOKED)) return;
 
-        float prevProgress = tag.getFloat(KEY_PROGRESS);
-        float progress = prevProgress;
-
-        float step = 0.17f;
-
-        switch (phase) {
-            case 0 -> progress = 0f;
-
-            case 1 -> { // 伸舌
-                progress += step;
-                if (progress >= 1f) {
-                    progress = 1f;
-                    boolean hooked = tag.getBoolean(KEY_HOOKED);
-                    phase = hooked ? 2 : 3;
-                }
-            }
-
-            case 2 -> progress = 1f; // 持续伸出
-
-            case 3 -> { // 收舌
-                progress -= step;
-                if (progress <= 0f) {
-                    progress = 0f;
-                    phase = 0;
-                }
-            }
-        }
-
-        final int fPhase = phase;
-        final float fPrev = prevProgress;
-        final float fProgress = progress;
+        float progress = tag.getFloat(KEY_PROGRESS);
+        if (progress >= 1f && tag.getFloat(KEY_PROGRESS_PREV) >= 1f) return;
 
         CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> {
-            t.putInt(KEY_PHASE, fPhase);
-            t.putFloat(KEY_PROGRESS_PREV, fPrev);
-            t.putFloat(KEY_PROGRESS, fProgress);
+            t.putFloat(KEY_PROGRESS_PREV, progress);
+            t.putFloat(KEY_PROGRESS, Math.min(1f, progress + 0.17f));
         });
     }
 

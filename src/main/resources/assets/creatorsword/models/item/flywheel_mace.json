@@ -1,3 +1,6 @@
 {
-    "parent":  "creatorsword:item/flywheel_mace/body"
+  "parent": "creatorsword:item/flywheel_mace/body",
+  "textures": {
+    "particle": "#5"
+  }
 }
