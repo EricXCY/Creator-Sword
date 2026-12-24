@@ -35,6 +35,15 @@
   "item.creatorsword.cny_creator_sword.tooltip.condition3": "When right-clicking materials",
   "item.creatorsword.cny_creator_sword.tooltip.behaviour3": "Bulk _smokes_ targeted dropped items or materials on processing surfaces, consuming _1 durability_.",
 
+  "item.creatorsword.wispfire_creator_sword": "Wispfire",
+  "item.creatorsword.wispfire_creator_sword.tooltip.summary": "An underworld sword with wrench functionality.",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition1": "When attacking",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour1": "_Adds air_ to the backtank.",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition2": "When dismantling components",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour2": "Can dismantle _additional redstone components_.",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition3": "When right-clicking materials",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour3": "Bulk _haunts_ targeted dropped items or materials on processing surfaces, consuming _1 durability_.",
+
   "item.creatorsword.trial_creator_sword": "Trialer",
   "item.creatorsword.trial_creator_sword.tooltip.summary": "A trial sword with wrench functionality.",
   "item.creatorsword.trial_creator_sword.tooltip.condition1": "When attacking",
@@ -52,6 +61,15 @@
   "item.creatorsword.tidecrest_creator_sword.tooltip.behaviour2": "Can dismantle _additional redstone components_.",
   "item.creatorsword.tidecrest_creator_sword.tooltip.condition3": "When right-clicking materials",
   "item.creatorsword.tidecrest_creator_sword.tooltip.behaviour3": "Bulk _washes_ targeted dropped items or materials on processing surfaces, consuming _1 durability_.",
+
+  "item.creatorsword.inferno_creator_sword": "Inferno",
+  "item.creatorsword.inferno_creator_sword.tooltip.summary": "An infernal sword with wrench functionality.",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition1": "When attacking",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour1": "_Adds air_ to the backtank.",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition2": "When dismantling components",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour2": "Can dismantle _additional redstone components_.",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition3": "When right-clicking materials",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour3": "Bulk _blasts_ targeted dropped items or materials on processing surfaces, consuming _1 durability_.",
 
   "item.creatorsword.flywheel_mace": "Flywheel Mace",
   "item.creatorsword.flywheel_mace.tooltip.summary": "Store energy. Strike with the mace.",

@@ -1,0 +1,6 @@
+{
+  "parent": "creatorsword:item/creator_sword/wispfire_sword",
+  "textures": {
+    "particle": "creatorsword:item/creator_sword/wispfire_sword"
+  }
+}

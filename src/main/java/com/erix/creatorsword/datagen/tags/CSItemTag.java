@@ -69,7 +69,9 @@ public class CSItemTag extends ItemTagsProvider {
         tag(SwordPedestalTags.HIGH).add(
                 CreatorSwordItems.CNY_CREATOR_SWORD.get(),
                 CreatorSwordItems.TRIAL_CREATOR_SWORD.get(),
-                CreatorSwordItems.TIDECREST_CREATOR_SWORD.get());
+                CreatorSwordItems.TIDECREST_CREATOR_SWORD.get(),
+                CreatorSwordItems.WISPFIRE_CREATOR_SWORD.get(),
+                CreatorSwordItems.INFERNO_CREATOR_SWORD.get());
         tag(SwordPedestalTags.HIGHEST);
         tag(Tags.Items.TOOLS).add(
                 FrogportGrappleItem.FROGPORT_GRAPPLE.get());

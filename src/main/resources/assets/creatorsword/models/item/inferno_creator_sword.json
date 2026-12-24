@@ -1,0 +1,6 @@
+{
+  "parent": "creatorsword:item/creator_sword/inferno_sword",
+  "textures": {
+    "particle": "creatorsword:item/creator_sword/inferno_sword"
+  }
+}

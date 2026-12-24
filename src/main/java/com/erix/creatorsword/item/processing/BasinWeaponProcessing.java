@@ -5,9 +5,11 @@ import com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.phys.Vec3;
 
 final class BasinWeaponProcessing {
     private static final int MAX_BASIN_OPERATIONS = 256;
@@ -28,6 +30,10 @@ final class BasinWeaponProcessing {
             changed = true;
         }
         if (changed) {
+            if (level instanceof ServerLevel server)
+                WeaponRecipeProcessing.spawnProcessingParticles(server, ProcessingKind.PRESS,
+                        Vec3.atCenterOf(basin.getBlockPos()).add(0, .5, 0),
+                        recipe.get().value().getResultItem(level.registryAccess()));
             basin.notifyChangeOfContents();
             basin.notifyUpdate();
         }

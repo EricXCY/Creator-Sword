@@ -41,6 +41,18 @@ public class CreatorSwordItems {
     public static final ResourceLocation TIDECREST_CREATOR_SWORD_GEAR_MODEL =
             ResourceLocation.fromNamespaceAndPath(CreatorSword.MODID, "item/creator_sword/tidecrest_gear");
 
+    public static final ResourceLocation WISPFIRE_CREATOR_SWORD_MODEL =
+            ResourceLocation.fromNamespaceAndPath(CreatorSword.MODID, "item/creator_sword/wispfire_sword");
+
+    public static final ResourceLocation WISPFIRE_CREATOR_SWORD_GEAR_MODEL =
+            ResourceLocation.fromNamespaceAndPath(CreatorSword.MODID, "item/creator_sword/wispfire_gear");
+
+    public static final ResourceLocation INFERNO_CREATOR_SWORD_MODEL =
+            ResourceLocation.fromNamespaceAndPath(CreatorSword.MODID, "item/creator_sword/inferno_sword");
+
+    public static final ResourceLocation INFERNO_CREATOR_SWORD_GEAR_MODEL =
+            ResourceLocation.fromNamespaceAndPath(CreatorSword.MODID, "item/creator_sword/inferno_gear");
+
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CreatorSword.MODID);
 
     public static final DeferredItem<SwordItem> CREATOR_SWORD = ITEMS.registerItem("creator_sword",
@@ -58,11 +70,19 @@ public class CreatorSwordItems {
     public static final DeferredItem<SwordItem> TIDECREST_CREATOR_SWORD = ITEMS.registerItem("tidecrest_creator_sword",
             TidecrestCreatorSwordItem::new);
 
+    public static final DeferredItem<SwordItem> WISPFIRE_CREATOR_SWORD = ITEMS.registerItem("wispfire_creator_sword",
+            WispfireCreatorSwordItem::new);
+
+    public static final DeferredItem<SwordItem> INFERNO_CREATOR_SWORD = ITEMS.registerItem("inferno_creator_sword",
+            InfernoCreatorSwordItem::new);
+
     public static final List<Supplier<? extends Item>> CREATOR_SWORDS = List.of(
             CREATOR_SWORD,
             NETHERITE_CREATOR_SWORD,
             CNY_CREATOR_SWORD,
             TRIAL_CREATOR_SWORD,
-            TIDECREST_CREATOR_SWORD
+            TIDECREST_CREATOR_SWORD,
+            WISPFIRE_CREATOR_SWORD,
+            INFERNO_CREATOR_SWORD
     );
 }

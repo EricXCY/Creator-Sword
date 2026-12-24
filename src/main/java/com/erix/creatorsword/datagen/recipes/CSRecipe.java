@@ -1,5 +1,6 @@
 package com.erix.creatorsword.datagen.recipes;
 
+import com.erix.creatorsword.block.heavy_core_press.HeavyCorePressBlocks;
 import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlocks;
 import com.erix.creatorsword.item.capture_box.CaptureBoxItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldItems;
@@ -14,6 +15,7 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -70,6 +72,16 @@ public class CSRecipe extends RecipeProvider {
                 .define('P', AllItems.PRECISION_MECHANISM)
                 .define('S', SwordPedestalBlocks.SWORD_PEDESTAL)
                 .define('B', AllBlocks.BRASS_CASING)
+                .unlockedBy("has_andesite_casing",has(AllItems.PRECISION_MECHANISM))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, HeavyCorePressBlocks.HEAVY_CORE_PRESS)
+                .pattern(" B ")
+                .pattern(" A ")
+                .pattern(" H ")
+                .define('B', Items.BREEZE_ROD)
+                .define('A', AllBlocks.ANDESITE_CASING)
+                .define('H', Blocks.HEAVY_CORE)
                 .unlockedBy("has_andesite_casing",has(AllItems.PRECISION_MECHANISM))
                 .save(recipeOutput);
 

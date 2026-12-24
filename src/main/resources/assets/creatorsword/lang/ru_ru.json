@@ -35,6 +35,15 @@
   "item.creatorsword.cny_creator_sword.tooltip.condition3": "При обработке материалов правой кнопкой мыши",
   "item.creatorsword.cny_creator_sword.tooltip.behaviour3": "Выполняет _копчение_ всей партии выброшенных предметов или материалов на рабочих поверхностях, на которые вы нацелены, расходуя _1 единицу прочности_.",
 
+  "item.creatorsword.wispfire_creator_sword": "Огонь душ",
+  "item.creatorsword.wispfire_creator_sword.tooltip.summary": "Меч из мира мёртвых с функциями гаечного ключа.",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition1": "При атаке",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour1": "_Добавляет воздух_ в баллон.",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition2": "При разборке механизмов",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour2": "Можно разобрать _дополнительные редстоун-компоненты_.",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition3": "При обработке материалов правой кнопкой мыши",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour3": "Выполняет _призрачное наполнение_ всей партии выброшенных предметов или материалов на рабочих поверхностях, на которые вы нацелены, расходуя _1 единицу прочности_.",
+
   "item.creatorsword.trial_creator_sword": "Испытатель",
   "item.creatorsword.trial_creator_sword.tooltip.summary": "Меч испытаний с функциями гаечного ключа.",
   "item.creatorsword.trial_creator_sword.tooltip.condition1": "При атаке",
@@ -52,6 +61,15 @@
   "item.creatorsword.tidecrest_creator_sword.tooltip.behaviour2": "Можно разобрать _дополнительные редстоун-компоненты_.",
   "item.creatorsword.tidecrest_creator_sword.tooltip.condition3": "При обработке материалов правой кнопкой мыши",
   "item.creatorsword.tidecrest_creator_sword.tooltip.behaviour3": "Выполняет _промывание_ всей партии выброшенных предметов или материалов на рабочих поверхностях, на которые вы нацелены, расходуя _1 единицу прочности_.",
+
+  "item.creatorsword.inferno_creator_sword": "Магматическая жила",
+  "item.creatorsword.inferno_creator_sword.tooltip.summary": "Адский меч с функциями гаечного ключа.",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition1": "При атаке",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour1": "_Добавляет воздух_ в баллон.",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition2": "При разборке механизмов",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour2": "Можно разобрать _дополнительные редстоун-компоненты_.",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition3": "При обработке материалов правой кнопкой мыши",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour3": "Выполняет _плавление_ всей партии выброшенных предметов или материалов на рабочих поверхностях, на которые вы нацелены, расходуя _1 единицу прочности_.",
 
   "item.creatorsword.flywheel_mace": "Булава с маховиком",
   "item.creatorsword.flywheel_mace.tooltip.summary": "Накапливайте энергию. Бейте булавой.",

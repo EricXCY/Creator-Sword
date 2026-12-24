@@ -30,9 +30,11 @@ public class ModTabs {
                     .displayItems((Parameters, Output) -> {
                         Output.accept(CreatorSwordItems.CREATOR_SWORD.get());
                         Output.accept(CreatorSwordItems.NETHERITE_CREATOR_SWORD.get());
-                        Output.accept(CreatorSwordItems.CNY_CREATOR_SWORD.get());
                         Output.accept(CreatorSwordItems.TRIAL_CREATOR_SWORD.get());
                         Output.accept(CreatorSwordItems.TIDECREST_CREATOR_SWORD.get());
+                        Output.accept(CreatorSwordItems.CNY_CREATOR_SWORD.get());
+                        Output.accept(CreatorSwordItems.WISPFIRE_CREATOR_SWORD.get());
+                        Output.accept(CreatorSwordItems.INFERNO_CREATOR_SWORD.get());
                         Output.accept(FlywheelMaceItem.FLYWHEEL_MACE.get());
                         Output.accept(CogwheelShieldItems.COGWHEEL_SHIELD.get());
                         Output.accept(FrogportGrappleItem.FROGPORT_GRAPPLE.get());
@@ -42,9 +44,9 @@ public class ModTabs {
                         Output.accept(SwordPedestalBlocks.BRASS_SWORD_PEDESTAL.get());
                         Output.accept(HeavyCorePressBlocks.HEAVY_CORE_PRESS.get());
 
-                        Output.accept(SmithingTemplateItems.CRIMSON_AFTERGLOW_SMITHING_TEMPLATE.get());
                         Output.accept(SmithingTemplateItems.TRIAL_SMITHING_TEMPLATE.get());
                         Output.accept(SmithingTemplateItems.TIDECREST_SMITHING_TEMPLATE.get());
+                        Output.accept(SmithingTemplateItems.CRIMSON_AFTERGLOW_SMITHING_TEMPLATE.get());
 
                         Output.accept(CSItems.TRIAL_KEY_DIE.get());
                         Output.accept(CSItems.OMINOUS_TRIAL_KEY_DIE.get());

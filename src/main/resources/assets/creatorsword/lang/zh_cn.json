@@ -35,6 +35,15 @@
   "item.creatorsword.cny_creator_sword.tooltip.condition3": "右键加工材料时",
   "item.creatorsword.cny_creator_sword.tooltip.behaviour3": "批量_烟熏_瞄准的掉落物或台面材料并消耗_1点耐久_。",
 
+  "item.creatorsword.wispfire_creator_sword": "幽烬",
+  "item.creatorsword.wispfire_creator_sword.tooltip.summary": "集成扳手功能的冥界之剑。",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition1": "攻击时",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour1": "为背罐_增加空气_。",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition2": "拆除组件时",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour2": "可以拆除_更多的红石组件_。",
+  "item.creatorsword.wispfire_creator_sword.tooltip.condition3": "右键加工材料时",
+  "item.creatorsword.wispfire_creator_sword.tooltip.behaviour3": "批量_缠魂_瞄准的掉落物或台面材料并消耗_1点耐久_。",
+
   "item.creatorsword.trial_creator_sword": "试炼者",
   "item.creatorsword.trial_creator_sword.tooltip.summary": "集成扳手功能的试炼之剑。",
   "item.creatorsword.trial_creator_sword.tooltip.condition1": "攻击时",
@@ -52,6 +61,15 @@
   "item.creatorsword.tidecrest_creator_sword.tooltip.behaviour2": "可以拆除_更多的红石组件_。",
   "item.creatorsword.tidecrest_creator_sword.tooltip.condition3": "右键加工材料时",
   "item.creatorsword.tidecrest_creator_sword.tooltip.behaviour3": "批量_水洗_瞄准的掉落物或台面材料并消耗_1点耐久_。",
+
+  "item.creatorsword.inferno_creator_sword": "熔脉",
+  "item.creatorsword.inferno_creator_sword.tooltip.summary": "集成扳手功能的炼狱之剑。",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition1": "攻击时",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour1": "为背罐_增加空气_。",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition2": "拆除组件时",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour2": "可以拆除_更多的红石组件_。",
+  "item.creatorsword.inferno_creator_sword.tooltip.condition3": "右键加工材料时",
+  "item.creatorsword.inferno_creator_sword.tooltip.behaviour3": "批量_冶炼_瞄准的掉落物或台面材料并消耗_1点耐久_。",
 
   "item.creatorsword.flywheel_mace": "飞轮重锤",
   "item.creatorsword.flywheel_mace.tooltip.summary": "积蓄能量，重锤出击。",
