@@ -3,6 +3,7 @@ package com.erix.creatorsword.datagen.recipes;
 import com.erix.creatorsword.block.heavy_core_press.HeavyCorePressBlocks;
 import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlocks;
 import com.erix.creatorsword.item.capture_box.CaptureBoxItem;
+import com.erix.creatorsword.item.chainsaw_axe.ChainsawAxeItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldItems;
 import com.erix.creatorsword.item.creator_sword.CreatorSwordItems;
 import com.erix.creatorsword.item.frogport_grapple.FrogportGrappleItem;
@@ -34,6 +35,16 @@ public class CSRecipe extends RecipeProvider {
                 .define('P', ItemTags.PLANKS)
                 .define('S', AllBlocks.SHAFT.get())
                 .unlockedBy("has_andesite",has(AllBlocks.SHAFT))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ChainsawAxeItem.CHAINSAW_AXE)
+                .pattern("A  ")
+                .pattern("IA ")
+                .pattern(" IS")
+                .define('A', AllItems.ANDESITE_ALLOY)
+                .define('I', AllItems.IRON_SHEET)
+                .define('S', AllBlocks.SHAFT.get())
+                .unlockedBy("has_iron_sheet",has(AllItems.IRON_SHEET))
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, FrogportGrappleItem.FROGPORT_GRAPPLE.get())
@@ -72,7 +83,7 @@ public class CSRecipe extends RecipeProvider {
                 .define('P', AllItems.PRECISION_MECHANISM)
                 .define('S', SwordPedestalBlocks.SWORD_PEDESTAL)
                 .define('B', AllBlocks.BRASS_CASING)
-                .unlockedBy("has_andesite_casing",has(AllItems.PRECISION_MECHANISM))
+                .unlockedBy("has_precision_mechanism",has(AllItems.PRECISION_MECHANISM))
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, HeavyCorePressBlocks.HEAVY_CORE_PRESS)
@@ -82,7 +93,7 @@ public class CSRecipe extends RecipeProvider {
                 .define('B', Items.BREEZE_ROD)
                 .define('A', AllBlocks.ANDESITE_CASING)
                 .define('H', Blocks.HEAVY_CORE)
-                .unlockedBy("has_andesite_casing",has(AllItems.PRECISION_MECHANISM))
+                .unlockedBy("has_precision_mechanism",has(AllItems.PRECISION_MECHANISM))
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CaptureBoxItem.CAPTURE_BOX.get())

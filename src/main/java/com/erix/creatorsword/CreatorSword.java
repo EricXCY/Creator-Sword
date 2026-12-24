@@ -14,6 +14,7 @@ import com.erix.creatorsword.fluid.CSFluids;
 import com.erix.creatorsword.item.CSItems;
 import com.erix.creatorsword.item.capture_box.CaptureBoxItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldClientSetup;
+import com.erix.creatorsword.item.chainsaw_axe.ChainsawAxeItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldItems;
 import com.erix.creatorsword.item.cogwheel_shield.logic.CogwheelShieldClientEvents;
 import com.erix.creatorsword.item.cogwheel_shield.logic.CogwheelShieldNetwork;
@@ -51,6 +52,7 @@ public class CreatorSword {
 
         CreatorSwordItems.ITEMS.register(modEventBus);
         FlywheelMaceItem.ITEMS.register(modEventBus);
+        ChainsawAxeItem.ITEMS.register(modEventBus);
         CogwheelShieldItems.register(modEventBus);
         IncompleteCreatorSwordItems.ITEMS.register(modEventBus);
         IncompleteEnchantmentBookItems.ITEMS.register(modEventBus);

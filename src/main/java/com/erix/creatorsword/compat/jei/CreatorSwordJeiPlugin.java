@@ -2,6 +2,7 @@ package com.erix.creatorsword.compat.jei;
 
 import com.erix.creatorsword.CreatorSword;
 import com.erix.creatorsword.fluid.ominous.OminousEssenceHelper;
+import com.erix.creatorsword.item.chainsaw_axe.ChainsawAxeItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldItems;
 import com.erix.creatorsword.item.creator_sword.CreatorSwordItems;
 import com.erix.creatorsword.item.flywheel_mace.FlywheelMaceItem;
@@ -56,6 +57,7 @@ public class CreatorSwordJeiPlugin implements IModPlugin {
                 makeAnvilRepair(vanilla, CreatorSwordItems.TIDECREST_CREATOR_SWORD.get(), Items.NETHERITE_INGOT),
                 makeAnvilRepair(vanilla, CreatorSwordItems.WISPFIRE_CREATOR_SWORD.get(), Items.NETHERITE_INGOT),
                 makeAnvilRepair(vanilla, CreatorSwordItems.INFERNO_CREATOR_SWORD.get(), Items.NETHERITE_INGOT),
+                makeAnvilRepair(vanilla, ChainsawAxeItem.CHAINSAW_AXE.get(), AllItems.IRON_SHEET.asItem()),
                 makeAnvilRepair(vanilla, FlywheelMaceItem.FLYWHEEL_MACE.get(), Items.HEAVY_CORE)
         ));
     }

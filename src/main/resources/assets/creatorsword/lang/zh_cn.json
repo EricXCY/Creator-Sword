@@ -80,6 +80,11 @@
   "item.creatorsword.flywheel_mace.tooltip.condition3": "左键加工材料时",
   "item.creatorsword.flywheel_mace.tooltip.behaviour3": "批量_辊压_掉落物或台面材料和_压块_工作盆材料并消耗_1点耐久_。",
 
+  "item.creatorsword.chainsaw_axe": "链锯斧",
+  "item.creatorsword.chainsaw_axe.tooltip.summary": "圣诞特别版！",
+  "item.creatorsword.chainsaw_axe.tooltip.condition1": "伐木时",
+  "item.creatorsword.chainsaw_axe.tooltip.behaviour1": "如同_动力锯_一般，砍倒_整棵树_。",
+
   "item.creatorsword.incomplete_creator_sword": "不完整的机械师之剑",
   "item.creatorsword.incomplete_creator_sword.tooltip.summary": "被折断的机械师之剑。",
   "item.creatorsword.incomplete_netherite_creator_sword": "不完整的下界合金机械师之剑",

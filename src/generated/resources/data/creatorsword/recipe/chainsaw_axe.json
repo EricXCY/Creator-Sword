@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    "A  ",
+    "IA ",
+    " IS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "creatorsword:chainsaw_axe"
+  }
+}

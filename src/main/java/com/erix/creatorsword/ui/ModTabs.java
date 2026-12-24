@@ -4,6 +4,7 @@ import com.erix.creatorsword.block.sword_pedestal.SwordPedestalBlocks;
 import com.erix.creatorsword.block.heavy_core_press.HeavyCorePressBlocks;
 import com.erix.creatorsword.item.CSItems;
 import com.erix.creatorsword.item.capture_box.CaptureBoxItem;
+import com.erix.creatorsword.item.chainsaw_axe.ChainsawAxeItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldItems;
 import com.erix.creatorsword.item.creator_sword.CreatorSwordItems;
 import com.erix.creatorsword.item.flywheel_mace.FlywheelMaceItem;
@@ -35,6 +36,7 @@ public class ModTabs {
                         Output.accept(CreatorSwordItems.CNY_CREATOR_SWORD.get());
                         Output.accept(CreatorSwordItems.WISPFIRE_CREATOR_SWORD.get());
                         Output.accept(CreatorSwordItems.INFERNO_CREATOR_SWORD.get());
+                        Output.accept(ChainsawAxeItem.CHAINSAW_AXE.get());
                         Output.accept(FlywheelMaceItem.FLYWHEEL_MACE.get());
                         Output.accept(CogwheelShieldItems.COGWHEEL_SHIELD.get());
                         Output.accept(FrogportGrappleItem.FROGPORT_GRAPPLE.get());

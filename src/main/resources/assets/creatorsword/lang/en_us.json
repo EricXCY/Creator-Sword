@@ -80,6 +80,11 @@
   "item.creatorsword.flywheel_mace.tooltip.condition3": "When left-clicking materials",
   "item.creatorsword.flywheel_mace.tooltip.behaviour3": "Bulk _presses_ dropped items or materials on processing surfaces and _compacts_ ingredients in basins, consuming _1 durability_.",
 
+  "item.creatorsword.chainsaw_axe": "Chainsaw Axe",
+  "item.creatorsword.chainsaw_axe.tooltip.summary": "Christmas Special Edition!",
+  "item.creatorsword.chainsaw_axe.tooltip.condition1": "When chopping wood",
+  "item.creatorsword.chainsaw_axe.tooltip.behaviour1": "Fells the _entire tree_ like a _Mechanical Saw_.",
+
   "item.creatorsword.incomplete_creator_sword": "Incomplete Creator's Sword",
   "item.creatorsword.incomplete_creator_sword.tooltip.summary": "A broken Creator's Sword.",
   "item.creatorsword.incomplete_netherite_creator_sword": "Incomplete Netherite Creator's Sword",

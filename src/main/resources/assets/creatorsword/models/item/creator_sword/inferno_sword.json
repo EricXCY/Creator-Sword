@@ -185,25 +185,20 @@
 		},
 		"firstperson_lefthand": {
 			"rotation": [-4.5, -180, 10],
-			"translation": [1.11504, 0.5436, -0.29355],
+			"translation": [1, 0.5, -0.3],
 			"scale": [0.85, 0.85, 0.85]
 		},
 		"ground": {
-			"rotation": [-90, -124, 0],
-			"scale": [0.77, 0.77, 0.77]
+			"rotation": [90, 90, 0]
 		},
 		"gui": {
 			"rotation": [-90, -50, -90],
-			"translation": [-2.24976, -2.68116, -1],
+			"translation": [-3, -3, -1],
 			"scale": [0.8, 0.8, 0.8]
-		},
-		"head": {
-			"rotation": [143, 0, 0],
-			"translation": [0, -6.77137, 12.61541]
 		},
 		"fixed": {
 			"rotation": [0, 90, 0],
-			"translation": [-0.75, 0.5, -0.5]
+			"translation": [0, -3, 0]
 		}
 	},
 	"groups": [

@@ -3,6 +3,7 @@ package com.erix.creatorsword.datagen.tags;
 import com.erix.creatorsword.CreatorSword;
 import com.erix.creatorsword.block.sword_pedestal.SwordPedestalTags;
 import com.simibubi.create.content.equipment.wrench.WrenchItem;
+import com.erix.creatorsword.item.chainsaw_axe.ChainsawAxeItem;
 import com.erix.creatorsword.item.cogwheel_shield.CogwheelShieldItems;
 import com.erix.creatorsword.item.creator_sword.CreatorSwordItems;
 import com.erix.creatorsword.item.flywheel_mace.FlywheelMaceItem;
@@ -56,6 +57,8 @@ public class CSItemTag extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         addAll(tag(ItemTags.SWORDS), CreatorSwordItems.CREATOR_SWORDS);
+        tag(ItemTags.AXES).add(ChainsawAxeItem.CHAINSAW_AXE.get());
+        tag(Tags.Items.MELEE_WEAPON_TOOLS).add(ChainsawAxeItem.CHAINSAW_AXE.get());
         addAll(tag(Tags.Items.MELEE_WEAPON_TOOLS), CreatorSwordItems.CREATOR_SWORDS);
         addAll(tag(Tags.Items.TOOLS_WRENCH), CreatorSwordItems.CREATOR_SWORDS);
         var pedestalWrenches = tag(SwordPedestalTags.LOWEST);
